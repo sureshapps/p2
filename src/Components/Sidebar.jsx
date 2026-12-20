@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { FaFacebookF, FaInstagram } from "react-icons/fa";
 import AnimatedEye from "./AnimatedEye";
+import CvModal from "./CvModal";
 
 const socialLinks = [
   {
@@ -17,6 +18,7 @@ const socialLinks = [
 
 function Sidebar() {
   const [imgLoaded, setImgLoaded] = useState(false);
+  const [cvOpen, setCvOpen] = useState(false);
 
   return (
     <div className="animated-border relative flex flex-col p-[2px] rounded-2xl lg:sticky top-20 shadow-2xl shadow-black/50">
@@ -80,17 +82,20 @@ function Sidebar() {
         </div>
 
         {/* Download CV button */}
-        <a
-          href="/Suresh_Kaleyannan_Principal_IT_Developer.pdf"
-          download
+        <button
+          type="button"
+          onClick={() => setCvOpen(true)}
+          aria-haspopup="dialog"
           className="relative overflow-hidden group text-center w-full bg-[#f46c38] text-white font-semibold py-3.5 rounded-xl hover:bg-[#ff7b47] transition-all duration-300 shadow-lg shadow-[#f46c38]/20 active:scale-95 block uppercase tracking-widest text-xs"
         >
           <span className="relative z-10 flex items-center justify-center gap-2">
-            Download CV
+            View / Download CV
             <AnimatedEye size={18} className="text-white transition-colors duration-300" />
           </span>
           <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
-        </a>
+        </button>
+
+        {cvOpen && <CvModal onClose={() => setCvOpen(false)} />}
       </div>
     </div>
   );
