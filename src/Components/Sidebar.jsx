@@ -1,18 +1,17 @@
 import React, { useState } from "react";
-import { FaGithub } from "react-icons/fa";
-import { CiLinkedin } from "react-icons/ci";
+import { FaFacebookF, FaInstagram } from "react-icons/fa";
 import AnimatedEye from "./AnimatedEye";
 
 const socialLinks = [
   {
-    Icon: FaGithub,
-    href: "https://github.com/Abdullah-warraich-ch",
-    hoverColor: "#e6edf3",
+    Icon: FaFacebookF,
+    href: "https://fb.me/mesureshks",
+    hoverColor: "#1877F2",
   },
   {
-    Icon: CiLinkedin,
-    href: "https://www.linkedin.com/in/muhammad-abdullah-949b26195/",
-    hoverColor: "#0A66C2",
+    Icon: FaInstagram,
+    href: "https://www.instagram.com/sureshksmy",
+    hoverColor: "#E4405F",
   },
 ];
 
@@ -33,7 +32,7 @@ function Sidebar() {
           )}
           <img
             src="/media.jpeg"
-            alt="Abdullah"
+            alt="Suresh Kaleyannan"
             width={533}
             height={800}
             loading="eager"
@@ -53,7 +52,7 @@ function Sidebar() {
         {/* Name */}
         <div className="text-center">
           <h1 className="font-poppins font-bold text-3xl text-white tracking-tight">
-            Abdullah
+            Suresh
           </h1>
           <div className="h-0.5 w-10 bg-[#f46c38] rounded-full mx-auto mt-2" />
         </div>
@@ -61,8 +60,7 @@ function Sidebar() {
         {/* Bio */}
         <div className="lg:mt-1">
           <p className="font-medium leading-7 text-[#998f8f] text-center text-lg">
-            A <span className="text-white font-semibold">Software Engineer</span> who has
-            developed countless innovative solutions.
+            A <span className="text-white font-semibold">Creative Developer</span> who brings ideas to life through design, code and creativity.
           </p>
         </div>
 
@@ -83,7 +81,7 @@ function Sidebar() {
 
         {/* Download CV button */}
         <a
-          href="/Muhammad_Abdullah.pdf"
+          href="/Suresh_Kaleyannan_Principal_IT_Developer.pdf"
           download
           className="relative overflow-hidden group text-center w-full bg-[#f46c38] text-white font-semibold py-3.5 rounded-xl hover:bg-[#ff7b47] transition-all duration-300 shadow-lg shadow-[#f46c38]/20 active:scale-95 block uppercase tracking-widest text-xs"
         >

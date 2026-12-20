@@ -116,7 +116,7 @@ function LineChart({ labels, series, max = 100, ticks = [0, 25, 50, 75, 100], la
                   dominantBaseline="central"
                   fontSize="16"
                   fontWeight="800"
-                  fill="#ffffff"
+                  fill={s.badgeText || "#ffffff"}
                 >
                   {s.values[i]}
                 </text>
