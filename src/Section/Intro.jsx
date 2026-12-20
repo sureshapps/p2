@@ -1,8 +1,8 @@
 import React from "react";
 import Heading from "../Components/Heading";
 import Paragraph from "../Components/Paragraph";
-import ChartCard from "../Components/ChartCard";
-import { stackCharts } from "../data/stackCharts";
+import LineChart from "../Components/LineChart";
+import { performanceChart } from "../data/performanceChart";
 
 const Hstyle = "text-white font-bold text-3xl lg:text-5xl";
 
@@ -39,15 +39,35 @@ const Intro = React.forwardRef(function Intro(props, ref) {
         ))}
       </div>
 
-      {/* Chart cards: skills (orange, pie) and creativity (lime, donut) */}
-      <div className="flex gap-6 flex-col md:flex-row w-full stagger-reveal">
-        {stackCharts.map((chart) => (
-          <ChartCard
-            key={chart.id}
-            className={chart.tone === "orange" ? "w-full md:w-[45%]" : "w-full md:w-[55%]"}
-            {...chart}
+      {/* Performance card (lime) */}
+      <div className="w-full stagger-reveal">
+        <article className="rounded-[2rem] bg-[#c5ff41] text-[#151312] p-8 md:p-10 flex flex-col gap-6 shadow-xl shadow-[#c5ff41]/10 transition-all duration-500 hover:scale-[1.01]">
+          <header>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-none">
+              {performanceChart.title}
+            </h2>
+            <p className="text-base font-medium mt-2 text-[#151312]/75">
+              {performanceChart.subtitle}
+            </p>
+          </header>
+
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-base font-semibold">
+            {performanceChart.series.map((s) => (
+              <li key={s.name} className="flex items-center gap-2" style={{ color: s.color }}>
+                <span className="h-3 w-3 rounded-full" style={{ backgroundColor: s.color }} aria-hidden="true" />
+                {s.name}
+              </li>
+            ))}
+          </ul>
+
+          <LineChart
+            labels={performanceChart.labels}
+            series={performanceChart.series}
+            label={`Line chart of monthly scores out of 100, January to July. ${performanceChart.series
+              .map((s) => `${s.name}: ${s.values.join(", ")}`)
+              .join(". ")}.`}
           />
-        ))}
+        </article>
       </div>
     </section>
   );
