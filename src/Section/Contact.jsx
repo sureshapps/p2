@@ -2,6 +2,14 @@ import React, { useState } from "react";
 import Heading from "../Components/Heading";
 import { FiCheckCircle, FiLoader } from "react-icons/fi";
 
+// Messages open a pre-filled WhatsApp chat with this number.
+const WHATSAPP_NUMBER = "60104368680";
+const SUBJECT_LABELS = {
+  freelance: "Freelance Project",
+  job: "Job Opportunity",
+  hi: "Just Saying Hi!",
+};
+
 const Contact = React.forwardRef(function Contact(props, ref) {
   const [status, setStatus] = useState("idle"); // "idle" | "submitting" | "success" | "error"
   const [errorMessage, setErrorMessage] = useState("");
@@ -11,36 +19,36 @@ const Contact = React.forwardRef(function Contact(props, ref) {
     "w-full text-white text-sm bg-white/5 p-3.5 rounded-xl placeholder-white/30 border border-white/10 outline-none focus:border-[#f46c38] focus:bg-white/[0.08] focus:ring-1 focus:ring-[#f46c38] transition-all duration-200 placeholder:text-xs";
   const opStyle = "text-white bg-[#1c1a19]";
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     setStatus("submitting");
     setErrorMessage("");
 
-    const formData = new FormData(e.target);
-    const object = Object.fromEntries(formData);
-    const json = JSON.stringify(object);
+    const form = new FormData(e.target);
+    const name = String(form.get("name") || "").trim();
+    const email = String(form.get("email") || "").trim();
+    const subject = SUBJECT_LABELS[form.get("subject")] || "Message";
+    const message = String(form.get("message") || "").trim();
 
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: json,
-      });
+    const text = [
+      `Subject: ${subject}`,
+      `Name: ${name}`,
+      `Email: ${email}`,
+      "",
+      message,
+    ].join("\n");
 
-      const data = await response.json();
+    // Opened from the click, so browsers allow the new tab.
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    // Not using "noopener" here: it makes window.open return null even on success.
+    const opened = window.open(url, "_blank");
+    if (opened) opened.opener = null;
 
-      if (data.success) {
-        setStatus("success");
-      } else {
-        setStatus("error");
-        setErrorMessage(data.message || "Something went wrong. Please try again.");
-      }
-    } catch (err) {
+    if (opened) {
+      setStatus("success");
+    } else {
       setStatus("error");
-      setErrorMessage("Network error. Please check your connection and try again.");
+      setErrorMessage("Could not open WhatsApp. Please allow pop-ups for this site and try again.");
     }
   };
 
@@ -64,7 +72,7 @@ const Contact = React.forwardRef(function Contact(props, ref) {
               Message Received!
             </h3>
             <p className="text-[#998f8f] max-w-md text-sm sm:text-base leading-relaxed">
-              Thank you for reaching out. Your message has been sent successfully, and I will get back to you shortly.
+              WhatsApp opened with your message ready. Press send there and I will get back to you shortly.
             </p>
             <button
               type="button"
@@ -76,8 +84,6 @@ const Contact = React.forwardRef(function Contact(props, ref) {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-6 relative z-10">
-            <input type="hidden" name="access_key" value="8d23d4b1-cdb1-49b8-a7b9-2fc9a473e18d" />
-            <input type="hidden" name="from_name" value="Portfolio Website" />
 
             {/* Name + Email row */}
             <div className="flex flex-col md:flex-row gap-6">
