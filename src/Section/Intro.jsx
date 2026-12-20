@@ -39,34 +39,39 @@ const Intro = React.forwardRef(function Intro(props, ref) {
         ))}
       </div>
 
-      {/* Performance card (lime) */}
+      {/* Performance card: same dark style as the project cards */}
       <div className="w-full stagger-reveal">
-        <article className="rounded-[2rem] bg-[#c5ff41] text-[#151312] p-8 md:p-10 flex flex-col gap-6 shadow-xl shadow-[#c5ff41]/10 transition-all duration-500 hover:scale-[1.01]">
+        <article className="group relative rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-white/10 bg-[#1c1a19]/80 backdrop-blur-xl shadow-md transition-all duration-500 hover:bg-[#1c1a19] hover:border-[#f46c38]/40 hover:shadow-2xl hover:shadow-[#f46c38]/10 flex flex-col gap-6 overflow-hidden">
           <header>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-none">
+            <h2 className="text-white font-bold text-xl sm:text-2xl tracking-tight">
               {performanceChart.title}
             </h2>
-            <p className="text-base font-medium mt-2 text-[#151312]/75">
+            <p className="text-[#998f8f] text-sm sm:text-base mt-1">
               {performanceChart.subtitle}
             </p>
           </header>
 
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-base font-semibold">
+          <ul className="flex flex-wrap gap-2">
             {performanceChart.series.map((s) => (
-              <li key={s.name} className="flex items-center gap-2" style={{ color: s.color }}>
-                <span className="h-3 w-3 rounded-full" style={{ backgroundColor: s.color }} aria-hidden="true" />
+              <li
+                key={s.name}
+                className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium text-white/80 bg-white/5 border border-white/10"
+              >
+                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: s.color }} aria-hidden="true" />
                 {s.name}
               </li>
             ))}
           </ul>
 
-          <LineChart
-            labels={performanceChart.labels}
-            series={performanceChart.series}
-            label={`Line chart of monthly scores out of 100, January to July. ${performanceChart.series
-              .map((s) => `${s.name}: ${s.values.join(", ")}`)
-              .join(". ")}.`}
-          />
+          <div className="text-white/70">
+            <LineChart
+              labels={performanceChart.labels}
+              series={performanceChart.series}
+              label={`Line chart of monthly scores out of 100, January to July. ${performanceChart.series
+                .map((s) => `${s.name}: ${s.values.join(", ")}`)
+                .join(". ")}.`}
+            />
+          </div>
         </article>
       </div>
     </section>

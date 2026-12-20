@@ -54,7 +54,7 @@ function LineChart({ labels, series, max = 100, ticks = [0, 25, 50, 75, 100], la
             y1={y(t)}
             y2={y(t)}
             stroke="currentColor"
-            strokeOpacity="0.12"
+            strokeOpacity="0.1"
             strokeWidth="1.5"
           />
           <text
@@ -110,7 +110,7 @@ function LineChart({ labels, series, max = 100, ticks = [0, 25, 50, 75, 100], la
             ))}
             {points.map((p, i) => (
               <g key={`badge-${i}`} transform={`translate(${p.x} ${p.y - 30})`}>
-                <rect x="-22" y="-15" width="44" height="28" rx="8" fill={s.color} />
+                <rect x="-22" y="-15" width="44" height="28" rx="8" fill={s.badge || s.color} />
                 <text
                   textAnchor="middle"
                   dominantBaseline="central"
