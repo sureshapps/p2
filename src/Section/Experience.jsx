@@ -6,7 +6,7 @@ const Experience = React.forwardRef(function Experience(props, ref) {
   return (
     <section ref={ref} data-name="Experience" className="scroll-mt-28">
       <div>
-        <Heading FWord="RELEVANT" LWord="EXPERIENCE" />
+        <Heading FWord="THE" LWord="JOURNEY" />
       </div>
       <div className="mt-10 stagger-reveal">
                 <ExperienceCard
