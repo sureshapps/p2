@@ -3,7 +3,7 @@ import Heading from "../Components/Heading";
 import { FiCheckCircle, FiLoader } from "react-icons/fi";
 
 // Messages open a pre-filled WhatsApp chat on this wasap.my page.
-const WASAP_URL = "https://suresh.wasap.my";
+const WASAP_URL = "https://sureshks.wasap.my";
 
 const Contact = React.forwardRef(function Contact(props, ref) {
   const [status, setStatus] = useState("idle"); // "idle" | "submitting" | "success" | "error"
