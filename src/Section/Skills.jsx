@@ -8,14 +8,14 @@ import { IoLogoJavascript } from "react-icons/io";
 import { IoLogoCss3 } from "react-icons/io5";
 
 const skills = [
-  { logo: <FaReact />, title: "React JS", disc: "UI Library", color: "#61DAFB" },
-  { logo: <FaFigma />, title: "Figma", disc: "Design Tool", color: "#F24E1E" },
-  { logo: <RiTailwindCssFill />, title: "TailWind", disc: "Utility-First CSS", color: "#06B6D4" },
-  { logo: <RiNextjsLine />, title: "Next JS", disc: "React Framework", color: "#0f172a" },
-  { logo: <IoLogoJavascript />, title: "JavaScript", disc: "Client-side scripting", color: "#F7DF1E" },
-  { logo: <FaGithub />, title: "Github", disc: "Code collaboration", color: "#334155" },
-  { logo: <FaBootstrap />, title: "BootStrap", disc: "CSS Framework", color: "#7952B3" },
-  { logo: <IoLogoCss3 />, title: "CSS", disc: "Responsive styling", color: "#264DE4" },
+  { logo: <FaReact />, title: "React JS", disc: "UI Library", color: "#61DAFB", value: 84 },
+  { logo: <FaFigma />, title: "Figma", disc: "Design Tool", color: "#F24E1E", value: 80 },
+  { logo: <RiTailwindCssFill />, title: "TailWind", disc: "Utility-First CSS", color: "#06B6D4", value: 90 },
+  { logo: <RiNextjsLine />, title: "Next JS", disc: "React Framework", color: "#0f172a", value: 78 },
+  { logo: <IoLogoJavascript />, title: "JavaScript", disc: "Client-side scripting", color: "#F7DF1E", value: 92 },
+  { logo: <FaGithub />, title: "Github", disc: "Code collaboration", color: "#334155", value: 75 },
+  { logo: <FaBootstrap />, title: "BootStrap", disc: "CSS Framework", color: "#7952B3", value: 70 },
+  { logo: <IoLogoCss3 />, title: "CSS", disc: "Responsive styling", color: "#264DE4", value: 96 },
 ];
 
 const Skills = React.forwardRef(function Skills(props, ref) {

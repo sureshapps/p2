@@ -1,7 +1,14 @@
 import React, { useState } from "react";
+import DonutChart from "./DonutChart";
 
-function SkillCard({ logo, title, disc, color }) {
+function SkillCard({ logo, title, disc, color, value }) {
   const [hovered, setHovered] = useState(false);
+
+  // Ring: the skill's level in its colour, the remainder as a faint track.
+  const ringSlices = [
+    { label: title, value, color: hovered ? color : "#998f8f" },
+    { label: "remaining", value: 100 - value, color: "rgba(255, 255, 255, 0.08)" },
+  ];
 
   return (
     <div
@@ -28,7 +35,7 @@ function SkillCard({ logo, title, disc, color }) {
         {logo}
       </div>
 
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1 min-w-0 flex-1">
         <h1
           className="text-2xl font-bold tracking-tight transition-colors duration-300"
           style={{ color: hovered ? color : "#ffffff" }}
@@ -36,6 +43,16 @@ function SkillCard({ logo, title, disc, color }) {
           {title}
         </h1>
         <p className="text-[#998f8f] text-sm font-inter leading-relaxed">{disc}</p>
+      </div>
+
+      <div className="relative w-20 h-20 shrink-0 flex items-center justify-center">
+        <DonutChart slices={ringSlices} variant="donut" sizeBy="value" className="absolute inset-0 w-full h-full" />
+        <span
+          className="relative text-sm font-bold tabular-nums transition-colors duration-300"
+          style={{ color: hovered ? color : "#ffffff" }}
+        >
+          {value}%
+        </span>
       </div>
     </div>
   );
