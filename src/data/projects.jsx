@@ -15,6 +15,7 @@ import {
   SiPostgresql,
   SiMongodb,
   SiVite,
+  SiPhp,
 } from "react-icons/si";
 import React from "react";
 
@@ -37,7 +38,11 @@ export const projects = [
     pic: "sekolah.webp",
     heading: "M'ysia School Directory",
     discr: "Explore 10,230 schools across Malaysia in one searchable directory.",
-    tags: [],
+    tags: [
+      { name: "HTML", icon: <FaHtml5 color="#E34F26" /> },
+      { name: "PHP", icon: <SiPhp color="#777BB4" /> },
+      { name: "REST API", icon: <FaServer color="#F46C38" /> },
+    ],
   },
   {
     id: 3,
