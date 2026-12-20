@@ -4,6 +4,7 @@ import {
   FaBootstrap,
   FaHtml5,
   FaCss3Alt,
+  FaServer,
 } from "react-icons/fa";
 import { RiNextjsLine, RiTailwindCssFill } from "react-icons/ri";
 import {
@@ -13,33 +14,30 @@ import {
   SiRedux,
   SiPostgresql,
   SiMongodb,
+  SiVite,
 } from "react-icons/si";
 import React from "react";
 
 export const projects = [
   {
     id: 1,
-    link: "https://ustaad-ai-tutor-finder.vercel.app/",
-    pic: "ustaad.png",
-    heading: "Ustaad",
-    discr: "AI Tutor Finder",
+    link: "https://thesun.my/",
+    pic: "thesun.webp",
+    heading: "The Sun Malaysia",
+    discr: "Daily News Portal",
     tags: [
-      { name: "React", icon: <FaReact color="#61DAFB" /> },
+      { name: "Vite", icon: <SiVite color="#646CFF" /> },
       { name: "Tailwind", icon: <RiTailwindCssFill color="#06B6D4" /> },
-      { name: "Node", icon: <FaNodeJs color="#339933" /> },
+      { name: "REST API", icon: <FaServer color="#F46C38" /> },
     ],
   },
   {
     id: 2,
-    link: "https://rehloo.vercel.app/",
-    pic: "rehloo.png",
-    heading: "Rehloo, Find A Hostel",
-    discr: "A Hostel Booking System",
-    tags: [
-      { name: "Mongo", icon: <SiMongodb color="#47A248" /> },
-      { name: "Nextjs", icon: <RiNextjsLine color="#0f172a" /> },
-      { name: "Tailwind", icon: <RiTailwindCssFill color="#06B6D4" /> },
-    ],
+    link: "https://sekolah.suresh.app/",
+    pic: "sekolah.webp",
+    heading: "M'ysia School Directory",
+    discr: "Explore 10,230 schools across Malaysia in one searchable directory.",
+    tags: [],
   },
   {
     id: 3,
