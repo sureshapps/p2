@@ -23,7 +23,17 @@ const Contact = React.forwardRef(function Contact(props, ref) {
     const email = String(form.get("email") || "").trim();
     const message = String(form.get("message") || "").trim();
 
-    const text = [`Name: ${name}`, `Email: ${email}`, "", message].join("\n");
+    const text = [
+      "Hi Suresh,",
+      "",
+      `I'm ${name}. I'd like to talk with you about a project.`,
+      `My email: ${email}`,
+      "",
+      message,
+      "",
+      "Thank You",
+      "-- www.suresh.app",
+    ].join("\n");
 
     // Opened from the click, so browsers allow the new tab.
     const url = `${WASAP_URL}/${encodeURIComponent(text)}`;
