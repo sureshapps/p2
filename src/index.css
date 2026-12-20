@@ -107,3 +107,44 @@ body::after {
     transform: translateX(100%);
   }
 }
+
+/* ── Mobile app experience ── */
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* No rubber-band bounce when scrolling past the edges. */
+  overscroll-behavior: none;
+  /* No pinch-zoom or double-tap zoom; vertical and horizontal pan still work. */
+  touch-action: pan-x pan-y;
+}
+
+body {
+  min-height: 100%;
+  /* Fill the visible screen as the browser toolbar grows or shrinks. */
+  min-height: 100dvh;
+  overscroll-behavior: none;
+  /* Keep content clear of notches, rounded corners and home indicators. */
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+}
+
+input,
+textarea,
+select {
+  touch-action: manipulation;
+  /* Keep a focused field above the on-screen keyboard. */
+  scroll-margin-bottom: 35vh;
+}
+
+@media (max-width: 1023px) {
+  /* iOS zooms into any input whose font is under 16px. Keep fields at 16px. */
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+

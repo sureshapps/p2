@@ -116,9 +116,9 @@ function App() {
       <GradualBlur
         target="page"
         position="bottom"
-        height="4rem"
-        strength={1.5}
-        divCount={5}
+        height="10rem"
+        strength={2.5}
+        divCount={8}
         curve="bezier"
         zIndex={40}
       />

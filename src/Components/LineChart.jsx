@@ -77,7 +77,7 @@ function LineChart({ labels, series, max = 100, ticks = [0, 25, 50, 75, 100], la
           x={x(i)}
           y={H - PAD.bottom + 30}
           textAnchor="middle"
-          fontSize="18"
+          fontSize="16"
           fontWeight="700"
           fill="currentColor"
         >
@@ -109,7 +109,10 @@ function LineChart({ labels, series, max = 100, ticks = [0, 25, 50, 75, 100], la
               />
             ))}
             {points.map((p, i) => (
-              <g key={`badge-${i}`} transform={`translate(${p.x} ${p.y - 30})`}>
+              <g
+                key={`badge-${i}`}
+                transform={`translate(${p.x} ${p.y + (s.badgeBelow ? 30 : -30)})`}
+              >
                 <rect x="-22" y="-15" width="44" height="28" rx="8" fill={s.badge || s.color} />
                 <text
                   textAnchor="middle"
