@@ -11,7 +11,7 @@ const Contact = React.forwardRef(function Contact(props, ref) {
 
   const labelStyle = "text-[#998f8f] text-xs font-semibold tracking-wide uppercase";
   const inpStyle =
-    "w-full text-white text-sm bg-white/5 p-3.5 rounded-xl placeholder-white/30 border border-white/10 outline-none focus:border-[#f46c38] focus:bg-white/[0.08] focus:ring-1 focus:ring-[#f46c38] transition-all duration-200 placeholder:text-xs";
+    "w-full min-h-11 text-white text-sm bg-white/5 p-3.5 rounded-xl placeholder-white/30 border border-white/10 outline-none focus:border-[#f46c38] focus:bg-white/[0.08] focus:ring-1 focus:ring-[#f46c38] transition-all duration-200 placeholder:text-xs";
 
   const handleSubmit = (e) => {
     e.preventDefault();
