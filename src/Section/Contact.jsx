@@ -2,13 +2,8 @@ import React, { useState } from "react";
 import Heading from "../Components/Heading";
 import { FiCheckCircle, FiLoader } from "react-icons/fi";
 
-// Messages open a pre-filled WhatsApp chat with this number.
-const WHATSAPP_NUMBER = "60104368680";
-const SUBJECT_LABELS = {
-  freelance: "Freelance Project",
-  job: "Job Opportunity",
-  hi: "Just Saying Hi!",
-};
+// Messages open a pre-filled WhatsApp chat on this wasap.my page.
+const WASAP_URL = "https://suresh.wasap.my";
 
 const Contact = React.forwardRef(function Contact(props, ref) {
   const [status, setStatus] = useState("idle"); // "idle" | "submitting" | "success" | "error"
@@ -17,7 +12,6 @@ const Contact = React.forwardRef(function Contact(props, ref) {
   const labelStyle = "text-[#998f8f] text-xs font-semibold tracking-wide uppercase";
   const inpStyle =
     "w-full text-white text-sm bg-white/5 p-3.5 rounded-xl placeholder-white/30 border border-white/10 outline-none focus:border-[#f46c38] focus:bg-white/[0.08] focus:ring-1 focus:ring-[#f46c38] transition-all duration-200 placeholder:text-xs";
-  const opStyle = "text-white bg-[#1c1a19]";
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -27,19 +21,12 @@ const Contact = React.forwardRef(function Contact(props, ref) {
     const form = new FormData(e.target);
     const name = String(form.get("name") || "").trim();
     const email = String(form.get("email") || "").trim();
-    const subject = SUBJECT_LABELS[form.get("subject")] || "Message";
     const message = String(form.get("message") || "").trim();
 
-    const text = [
-      `Subject: ${subject}`,
-      `Name: ${name}`,
-      `Email: ${email}`,
-      "",
-      message,
-    ].join("\n");
+    const text = [`Name: ${name}`, `Email: ${email}`, "", message].join("\n");
 
     // Opened from the click, so browsers allow the new tab.
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    const url = `${WASAP_URL}/${encodeURIComponent(text)}`;
     // Not using "noopener" here: it makes window.open return null even on success.
     const opened = window.open(url, "_blank");
     if (opened) opened.opener = null;
@@ -94,28 +81,6 @@ const Contact = React.forwardRef(function Contact(props, ref) {
               <div className="flex flex-col flex-1 gap-2.5">
                 <label htmlFor="email" className={labelStyle}>Email Address</label>
                 <input name="email" id="email" type="email" placeholder="john@example.com" className={inpStyle} required />
-              </div>
-            </div>
-
-            {/* Subject */}
-            <div className="flex flex-col gap-2.5">
-              <label htmlFor="subject" className={labelStyle}>Subject of Interest</label>
-              <div className="relative">
-                <select
-                  name="subject"
-                  id="subject"
-                  defaultValue="freelance"
-                  className={`${inpStyle} appearance-none cursor-pointer`}
-                >
-                  <option value="freelance" className={opStyle}>Freelance Project</option>
-                  <option value="job" className={opStyle}>Job Opportunity</option>
-                  <option value="hi" className={opStyle}>Just Saying Hi!</option>
-                </select>
-                <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-white/40">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                    <path d="M7.247 11.14 2.451 5.658C2.185 5.355 2.403 5 2.808 5h10.384a.207.207 0 0 1 .173.344l-4.796 5.482a.25.25 0 0 1-.397 0z" />
-                  </svg>
-                </div>
               </div>
             </div>
 
