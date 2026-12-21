@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { FaFacebookF, FaInstagram } from "react-icons/fa";
 import AnimatedEye from "./AnimatedEye";
 import CvModal from "./CvModal";
+import VideoModal from "./VideoModal";
 
 const socialLinks = [
   {
@@ -19,6 +20,7 @@ const socialLinks = [
 function Sidebar() {
   const [imgLoaded, setImgLoaded] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
+  const [videoOpen, setVideoOpen] = useState(false);
 
   return (
     <div className="animated-border relative flex flex-col p-[2px] rounded-2xl lg:sticky top-20 shadow-2xl shadow-black/50">
@@ -45,6 +47,18 @@ function Sidebar() {
             }`}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent rounded-2xl" />
+          {/* Video badge: looping alert pulse until the user opens it */}
+          <button
+            type="button"
+            onClick={() => setVideoOpen(true)}
+            aria-haspopup="dialog"
+            aria-label="Watch video introduction"
+            className="video-badge-alert absolute top-3 right-3 z-10 w-14 h-10 rounded-xl bg-gradient-to-b from-[#ff3b3b] to-[#d10000] shadow-lg shadow-red-900/50 ring-2 ring-black/60 flex items-center justify-center transition-transform duration-200 hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" className="relative drop-shadow">
+              <path d="M8 5.5v13l10.5-6.5L8 5.5z" fill="#fff" stroke="#151312" strokeWidth="1.5" strokeLinejoin="round" />
+            </svg>
+          </button>
           <span className="absolute bottom-3 left-3 text-white text-xs font-medium bg-[#f46c38] px-3 py-1 rounded-full backdrop-blur-sm shadow-sm flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#c5ff41] animate-pulse" />
             Available for Work
@@ -96,6 +110,7 @@ function Sidebar() {
         </button>
 
         {cvOpen && <CvModal onClose={() => setCvOpen(false)} />}
+        {videoOpen && <VideoModal onClose={() => setVideoOpen(false)} />}
       </div>
     </div>
   );
