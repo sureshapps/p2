@@ -81,7 +81,9 @@ function App() {
     <div className="flex flex-col lg:items-center relative min-h-screen">
 
       <div
-        className={`relative z-50 px-4 pt-2 flex justify-center lg:pt-0 lg:fixed lg:transition-all lg:duration-500 lg:ease-out lg:left-0 lg:w-1/4 ${isNavDocked
+        // Phones: fixed dock at the bottom of the screen, clear of the home indicator.
+        // Desktop (lg+): the floating side/top nav as before.
+        className={`fixed inset-x-0 bottom-0 z-50 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] flex justify-center lg:inset-auto lg:pb-0 lg:pt-0 lg:transition-all lg:duration-500 lg:ease-out lg:fixed lg:bottom-auto lg:left-0 lg:w-1/4 ${isNavDocked
           ? "lg:left-auto lg:right-6 lg:top-1/2 lg:w-auto lg:px-0 lg:justify-end lg:-translate-y-1/2"
           : "lg:top-4 lg:left-0 lg:right-0 lg:w-full lg:px-4 lg:justify-center lg:translate-y-0"
           }`}
@@ -96,7 +98,7 @@ function App() {
           onContactClick={() => scrollToSection(contactRef)}
         />
       </div>
-      <div className="pt-2 lg:pt-24 flex flex-col sm:max-w-4/5 xl:flex-row lg:max-w-full xl:max-w-[85%] 2xl:max-w-[1240px] gap-12 lg:gap-14 w-full">
+      <div className="pt-2 pb-28 lg:pt-24 lg:pb-0 flex flex-col sm:max-w-4/5 xl:flex-row lg:max-w-full xl:max-w-[85%] 2xl:max-w-[1240px] gap-12 lg:gap-14 w-full">
         <div className="w-full xl:w-[340px] 2xl:w-[350px] shrink-0 max-w-[90%] m-auto lg:m-0">
           <Sidebar />
         </div>
