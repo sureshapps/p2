@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { FiDownload, FiExternalLink, FiX } from "react-icons/fi";
 
-const CV_URL = "/Suresh_Kaleyannan_Principal_IT_Developer.pdf";
+const CV_URL = "/Suresh_Kaleyannan_devops.pdf";
 
 /**
  * CV viewer popup: shows the PDF inline with a download button.
